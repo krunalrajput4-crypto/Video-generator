@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+dev.db
+dev.db-journal
+storage/
+*.mp3
+*.mp4
+*.wav

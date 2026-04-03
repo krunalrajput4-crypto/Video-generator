@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Voice {
+  id                String   @id @default(cuid())
+  name              String
+  elevenLabsVoiceId String   @unique
+  sampleCount       Int      @default(0)
+  status            String   @default("active")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  videos            Video[]
+}
+
+model Avatar {
+  id              String   @id @default(cuid())
+  name            String
+  heygenAvatarId  String   @unique
+  sourceVideoPath String?
+  thumbnailPath   String?
+  status          String   @default("processing")
+  createdAt       DateTime @default(now())
+  videos          Video[]
+}
+
+model Script {
+  id             String   @id @default(cuid())
+  title          String
+  content        String
+  topic          String?
+  vibe           String?
+  targetAudience String?
+  duration       String?
+  generatedByAI  Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  videos         Video[]
+}
+
+model Video {
+  id            String   @id @default(cuid())
+  title         String
+  scriptId      String
+  voiceId       String
+  avatarId      String
+  heygenVideoId String?
+  status        String   @default("pending")
+  platform      String   @default("all")
+  aspectRatio   String   @default("16:9")
+  background    String?
+  timeOfDay     String?
+  vibe          String?
+  audioPath     String?
+  videoPath     String?
+  videoUrl      String?
+  errorMessage  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  script Script @relation(fields: [scriptId], references: [id])
+  voice  Voice  @relation(fields: [voiceId], references: [id])
+  avatar Avatar @relation(fields: [avatarId], references: [id])
+}
